@@ -69,6 +69,19 @@ def create_accounts():
 ######################################################################
 
 # ... place you code here to READ an account ...
+@app.route("/accounts/<id>",)
+def read_account(id):
+    data = Account.find(id)
+
+    if not data:
+        abort(
+            status.HTTP_404_NOT_FOUND,
+            f"Account doesn't exists",
+        )
+    
+    serialized_data = data.serialize()
+
+    return serialized_data, status.HTTP_200_OK
 
 
 ######################################################################
