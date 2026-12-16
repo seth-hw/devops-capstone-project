@@ -1,5 +1,7 @@
 # DevOps Capstone Template
 
+![Build Status](https://github.com/seth-hw/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 devops-capstone-project
 
 A capstone project to finish the Devops and Software Engineering Certificate.

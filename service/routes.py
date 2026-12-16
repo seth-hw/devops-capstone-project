@@ -62,6 +62,8 @@ def create_accounts():
 ######################################################################
 
 # ... place you code here to LIST accounts ...
+
+
 @app.route("/accounts")
 def list_accounts():
     if request.method != "GET":
@@ -87,9 +89,9 @@ def read_account(id):
     if not data:
         abort(
             status.HTTP_404_NOT_FOUND,
-            f"Account doesn't exists",
+            "Account doesn't exists",
         )
-    
+
     serialized_data = data.serialize()
 
     return serialized_data, status.HTTP_200_OK
@@ -109,7 +111,7 @@ def update_accounts(id):
             status.HTTP_404_NOT_FOUND,
             f"{id} not found"
         )
-    
+
     account.deserialize(request.get_json())
     account.update()
 
@@ -118,6 +120,7 @@ def update_accounts(id):
 ######################################################################
 # DELETE AN ACCOUNT
 ######################################################################
+
 
 # ... place you code here to DELETE an account ...
 @app.route("/accounts/<id>", methods=["DELETE"])
