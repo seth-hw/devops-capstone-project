@@ -62,6 +62,17 @@ def create_accounts():
 ######################################################################
 
 # ... place you code here to LIST accounts ...
+@app.route("/accounts")
+def list_accounts():
+    if request.method != "GET":
+        abort("This operation is not allowed", status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    all_accounts = Account.all()
+    account_list = [account.serialize() for account in all_accounts]
+    app.logger.info(f"There are {len(account_list)} accounts")
+    return make_response(
+        jsonify(account_list), status.HTTP_200_OK
+    )
 
 
 ######################################################################
@@ -69,7 +80,7 @@ def create_accounts():
 ######################################################################
 
 # ... place you code here to READ an account ...
-@app.route("/accounts/<id>",)
+@app.route("/accounts/<id>")
 def read_account(id):
     data = Account.find(id)
 
@@ -89,14 +100,34 @@ def read_account(id):
 ######################################################################
 
 # ... place you code here to UPDATE an account ...
+@app.route("/accounts/<id>", methods=["PUT"])
+def update_accounts(id):
+    account = Account.find(id)
 
+    if not account:
+        abort(
+            status.HTTP_404_NOT_FOUND,
+            f"{id} not found"
+        )
+    
+    account.deserialize(request.get_json())
+    account.update()
+
+    return account.serialize(), status.HTTP_200_OK
 
 ######################################################################
 # DELETE AN ACCOUNT
 ######################################################################
 
 # ... place you code here to DELETE an account ...
+@app.route("/accounts/<id>", methods=["DELETE"])
+def delete_accounts(id):
+    account = Account.find(id)
 
+    if account:
+        account.delete()
+
+    return "", status.HTTP_204_NO_CONTENT
 
 ######################################################################
 #  U T I L I T Y   F U N C T I O N S
