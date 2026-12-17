@@ -74,12 +74,12 @@ spec:
       image: "python:3.9-slim"
       workingDir: "$(workspaces.source.path)"
       env:
-        - name: database_uri
+        - name: DATABASE_URI
           value: "$(params.database_uri)"
-      script:
+      script: |
         #!/bin/bash
         set -e
         python -m pip install --upgrade pip wheel
         pip install -qr requirements.txt
-        nosetests -v --with-spec --spec-color
+        nosetests $(params.args)
 
