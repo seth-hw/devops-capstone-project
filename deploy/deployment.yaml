@@ -24,12 +24,12 @@ spec:
     
         env:
           - name: DATABASE_HOST
-            value: postresql
+            value: postgresql
           - name: DATABASE_NAME
             valueFrom:
               secretKeyRef:
                 name: postgresql
-                key: database-name
+                key: database-password
           - name: DATABASE_PASSWORD
             valueFrom:
               secretKeyRef: 
